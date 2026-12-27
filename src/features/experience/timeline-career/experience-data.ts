@@ -4,7 +4,6 @@ import CiCdIcon from './icons/ci-cd.svg';
 import GrowUpIcon from './icons/grow-up.svg';
 import LightBulbIcon from './icons/light-bulb.svg';
 import SprintIcon from './icons/sprint.svg';
-import StudyIcon from './icons/study.svg';
 import TeamIcon from './icons/team.svg';
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
@@ -13,12 +12,34 @@ export const EXPERIENCE_DATA: ExperienceItem[] = [
     company: 'experience_2_company',
     sector: 'experience_2_sector',
     period: 'experience_2_period',
-    skills: ['.NET', 'C#', 'ASP.NET Web API', 'EF Core', 'MongoDB', 'Azure Cloud', 'Docker'],
+    skills: [
+      '.NET',
+      'C#',
+      'ASP.NET Web API',
+      'EF Core',
+      'MongoDB',
+      'Redis',
+      'RabbitMQ',
+      'Azure Cloud',
+      'Docker',
+      'Kubernetes',
+      'xUnit',
+    ],
     sections: [
       {
         title: 'experience_2_section_0_title',
-        icon: StudyIcon,
+        icon: GrowUpIcon,
         details: 'experience_2_section_0_details',
+      },
+      {
+        title: 'experience_2_section_1_title',
+        icon: ArchitectureIcon,
+        details: 'experience_2_section_1_details',
+      },
+      {
+        title: 'experience_2_section_2_title',
+        icon: LightBulbIcon,
+        details: 'experience_2_section_2_details',
       },
     ],
   },
