@@ -1,4 +1,4 @@
-Contact: mailto:olehkhavar@gmail.com
+Contact: mailto:oleh.khavar@khavol.com
 Canonical: https://www.khavol.com/.well-known/security.txt
 Preferred-Languages: en, uk
 Expires: 2027-07-12T00:00:00.000Z

@@ -4,7 +4,7 @@ export const EXPERIENCE_DATA_I18N: I18N = {
   en: {
     experience_0_role: 'Full-Stack .NET/Angular Developer',
     experience_0_company: 'Lviv Polytechnic National University',
-    experience_0_period: '12/2023 - 06/2025',
+    experience_0_period: '11/2023 - 06/2025',
     experience_0_sector: 'Internal Workflow Automation System',
     experience_0_section_0_title: 'Ground-Up Scalable System Architecture',
     experience_0_section_0_details:
@@ -47,7 +47,7 @@ export const EXPERIENCE_DATA_I18N: I18N = {
   uk: {
     experience_0_role: 'Full-Stack .NET/Angular розробник',
     experience_0_company: 'Національний університет "Львівська політехніка"',
-    experience_0_period: '12/2023 - 06/2025',
+    experience_0_period: '11/2023 - 06/2025',
     experience_0_sector: 'Система автоматизації внутрішніх робочих процесів',
     experience_0_section_0_title: 'Масштабована архітектура системи з нуля',
     experience_0_section_0_details:

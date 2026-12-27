@@ -17,7 +17,7 @@ test('email link opens a mailto to the configured address', async ({ page }) => 
 });
 
 test('Telegram link points to the profile and opens safely in a new tab', async ({ page }) => {
-  const telegramLink = page.getByRole('link', { name: '@khavol' });
+  const telegramLink = page.getByRole('link', { name: '@khavol', exact: true });
 
   await expect(telegramLink).toHaveAttribute('href', SOCIALS.TELEGRAM);
   await expect(telegramLink).toHaveAttribute('target', '_blank');
