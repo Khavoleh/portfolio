@@ -104,5 +104,5 @@ Guidelines:
 - **Branch name:** `[id]/[task-name]`, lowercase + hyphens, e.g. `284/redesign-theme-brand-colors`. Pre-push hook (lefthook) rejects anything else; hooks are skipped on `main` by design.
 - **Releases:** `semantic-release` on push to `main` derives the version from commit types — `feat:` → minor, `fix:` → patch, `feat!:`/`BREAKING CHANGE:` → major; `chore:`/`docs:`/`refactor:`/`test:`/`ci:`/`style:` → no release.
 - **PR base = `develop`.**
-- CI on PRs: build, unit, e2e (Playwright), lint, type-check, CodeQL, DAST. Pre-commit runs `gitleaks` (note `localhost*.pem` are committed dev certs). Pre-push runs lint, prettier --check, astro check, unit, depcruise.
+- CI on PRs: build, unit, e2e (Playwright), lint, type-check, CodeQL, DAST. Pre-commit runs `gitleaks` (note `localhost*.pem` are committed dev certs). Pre-push runs lint (includes the format check), astro check, unit, depcruise.
 - **Labels:** fetch with `mcp__github__list_issues` or a label-list MCP call before assigning; map commit type → label and add an area label for the touched feature/widget.

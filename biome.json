@@ -1,37 +1,72 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.3/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**/src/**"]
+    "includes": [
+      "**",
+      "!!**/.claude/worktrees",
+      "!public",
+      "!pnpm-lock.yaml",
+      "!**/*.svg",
+      "!README.md",
+      "!**/SKILL.md"
+    ]
   },
   "formatter": {
-    "enabled": false
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 120
   },
   "linter": {
     "enabled": true,
+    "includes": ["**/src/**"],
     "rules": {
       "preset": "recommended",
       "nursery": {
-        "useSortedClasses": "error"
+        "useTailwindSortedClasses": { "level": "error", "fix": "safe" }
       }
     }
   },
   "javascript": {
     "formatter": {
-      "quoteStyle": "single"
+      "quoteStyle": "single",
+      "trailingCommas": "es5"
     }
   },
   "css": {
+    "formatter": {
+      "quoteStyle": "single"
+    },
     "parser": {
       "tailwindDirectives": true
     }
   },
+  "html": {
+    "experimentalFullSupportEnabled": true,
+    "formatter": {
+      "enabled": true
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": true
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "tailwind": {
+    "stylesheet": "src/features/layout/global.css"
+  },
   "assist": {
     "enabled": true,
+    "includes": ["**/src/**"],
     "actions": {
       "source": {
         "organizeImports": "on"
@@ -40,12 +75,9 @@
   },
   "overrides": [
     {
-      "includes": ["**/*.svelte", "**/*.astro", "**/*.vue"],
+      "includes": ["**/*.astro"],
       "linter": {
         "rules": {
-          "nursery": {
-            "useSortedClasses": "error"
-          },
           "style": {
             "useConst": "off",
             "useImportType": "off"

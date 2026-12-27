@@ -11,54 +11,50 @@ const t = useI18n(Astro.url, LANGUAGE_I18N);
 
 <div class="dropdown dropdown-end">
   <button
+    type="button"
     tabindex="0"
-    role="button"
     class="btn btn-ghost btn-circle focus-ring shadow-none"
     aria-label={t('change_language')}
   >
-    {
-      LANGUAGES_CONFIG.map((lang: Language) => (
-        <lang.icon id={`language-icon-${lang.code}`} class:list={['h-6 w-6', { hidden: lang.code !== currentLang }]} />
-      ))
-    }
+    {LANGUAGES_CONFIG.map((lang: Language) => (
+      <lang.icon id={`language-icon-${lang.code}`} class:list={['h-6 w-6', { hidden: lang.code !== currentLang }]} />
+    ))}
   </button>
 
   <ul class="dropdown-content menu rounded-box bg-base-300 mt-2 p-2">
-    {
-      LANGUAGES_CONFIG.map((lang: Language) => (
-        <li>
-          <a href={getLanguageUrl(Astro.url, lang.code)} data-language={lang.code} tabindex="0">
-            <lang.icon class="h-5 w-5" />
-            <span class="text-base-content">{lang.name}</span>
-          </a>
-        </li>
-      ))
-    }
+    {LANGUAGES_CONFIG.map((lang: Language) => (
+      <li>
+        <a href={getLanguageUrl(Astro.url, lang.code)} data-language={lang.code} tabindex="0">
+          <lang.icon class="h-5 w-5" />
+          <span class="text-base-content">{lang.name}</span>
+        </a>
+      </li>
+    ))}
   </ul>
 </div>
 
 <script>
-  const COOKIE_NAME = 'preferred-language';
-  const COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
+const COOKIE_NAME = 'preferred-language';
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 365; // 1 year
 
-  const attachLanguageListeners = () => {
-    document.querySelectorAll('[data-language]').forEach((link) => {
-      link.addEventListener('click', (e) => {
-        const lang = (link as HTMLElement).dataset.language;
+const attachLanguageListeners = () => {
+  document.querySelectorAll('[data-language]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const lang = (link as HTMLElement).dataset.language;
 
-        if (lang) {
-          document.cookie = `${COOKIE_NAME}=${encodeURIComponent(lang)}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
+      if (lang) {
+        document.cookie = `${COOKIE_NAME}=${encodeURIComponent(lang)}; path=/; max-age=${COOKIE_MAX_AGE}; SameSite=Lax`;
 
-          const href = (link as HTMLAnchorElement).href;
+        const href = (link as HTMLAnchorElement).href;
 
-          if (href) {
-            e.preventDefault();
-            window.location.href = href;
-          }
+        if (href) {
+          e.preventDefault();
+          window.location.href = href;
         }
-      });
+      }
     });
-  };
+  });
+};
 
-  document.addEventListener('astro:page-load', attachLanguageListeners);
+document.addEventListener('astro:page-load', attachLanguageListeners);
 </script>

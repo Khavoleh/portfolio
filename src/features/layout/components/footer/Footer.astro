@@ -38,32 +38,30 @@ const currentYear = new Date().getFullYear();
     </nav>
 
     <nav class="flex justify-center gap-5" aria-label={t('social_links')}>
-      {
-        SOCIAL_LINKS.map((link: SocialLink) => (
-          <a
-            href={link.href}
-            class="focus-ring text-base-content/70 hover:text-base-content rounded"
-            aria-label={`${t('navigate_to')} ${link.label}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            tabindex="0"
-          >
-            <link.icon class="h-6 w-6" />
-          </a>
-        ))
-      }
+      {SOCIAL_LINKS.map((link: SocialLink) => (
+        <a
+          href={link.href}
+          class="focus-ring text-base-content/70 hover:text-base-content rounded"
+          aria-label={`${t('navigate_to')} ${link.label}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabindex="0"
+        >
+          <link.icon class="h-6 w-6" />
+        </a>
+      ))}
     </nav>
   </div>
 </footer>
 
 <style>
-  footer :global([fill='var(--icon-color)']),
-  footer :global([stroke='var(--icon-color)']) {
-    --icon-opacity: 0.6;
-  }
+footer :global([fill='var(--icon-color)']),
+footer :global([stroke='var(--icon-color)']) {
+  --icon-opacity: 0.6;
+}
 
-  footer :global(a:hover [fill='var(--icon-color)']),
-  footer :global(a:hover [stroke='var(--icon-color)']) {
-    --icon-opacity: 1;
-  }
+footer :global(a:hover [fill='var(--icon-color)']),
+footer :global(a:hover [stroke='var(--icon-color)']) {
+  --icon-opacity: 1;
+}
 </style>

@@ -9,8 +9,8 @@ const t = useI18n(Astro.url, THEME_I18N);
 
 <div class="dropdown dropdown-end">
   <button
+    type="button"
     tabindex="0"
-    role="button"
     class="btn btn-ghost btn-circle focus-ring shadow-none"
     aria-label={t('toggle_theme')}
   >
@@ -18,27 +18,25 @@ const t = useI18n(Astro.url, THEME_I18N);
   </button>
 
   <ul class="dropdown-content menu rounded-box bg-base-300 mt-2 p-2">
-    {
-      THEMES.map((theme: Theme) => (
-        <li>
-          <button data-set-theme={theme.id} tabindex="0">
-            <theme.icon class="h-5 w-5" />
-            <span class="text-base-content">{t(theme.id)}</span>
-          </button>
-        </li>
-      ))
-    }
+    {THEMES.map((theme: Theme) => (
+      <li>
+        <button type="button" data-set-theme={theme.id} tabindex="0">
+          <theme.icon class="h-5 w-5" />
+          <span class="text-base-content">{t(theme.id)}</span>
+        </button>
+      </li>
+    ))}
   </ul>
 </div>
 
 <script>
-  const attachThemeListeners = () => {
-    document.querySelectorAll('[data-set-theme]').forEach((btn) => {
-      btn.addEventListener('click', function (this: HTMLButtonElement) {
-        this.blur();
-      });
+const attachThemeListeners = () => {
+  document.querySelectorAll('[data-set-theme]').forEach((btn) => {
+    btn.addEventListener('click', function (this: HTMLButtonElement) {
+      this.blur();
     });
-  };
+  });
+};
 
-  document.addEventListener('astro:page-load', attachThemeListeners);
+document.addEventListener('astro:page-load', attachThemeListeners);
 </script>

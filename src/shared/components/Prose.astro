@@ -30,12 +30,10 @@ const classes = [
   .join(' ');
 ---
 
-{
-  html ? (
-    <p class={classes} set:html={html} />
-  ) : (
-    <p class={classes}>
-      <slot />
-    </p>
-  )
-}
+{html ? (
+  <p class={classes} set:html={html} />
+) : (
+  <p class={classes}>
+    <slot />
+  </p>
+)}

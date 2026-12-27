@@ -22,18 +22,12 @@ const fontScript = language === 'uk' ? 'cyrillic' : 'latin';
 
 <html lang={language}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <Seo title={title} description={description} noindex={noindex} />
-    <link
-      rel="preload"
-      href={`/fonts/inter/inter-${fontScript}-normal.woff2`}
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="preload" href={`/fonts/lora/lora-${fontScript}.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`/fonts/inter/inter-${fontScript}-normal.woff2`} as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href={`/fonts/lora/lora-${fontScript}.woff2`} as="font" type="font/woff2" crossorigin>
     <ClientRouter />
     <script is:inline set:html={themeInitScript} />
     <script is:inline set:html={removeTransitionsScript} />
@@ -43,11 +37,12 @@ const fontScript = language === 'uk' ? 'cyrillic' : 'latin';
       is:inline
       data-website-id="0a8086d4-feda-4293-a9f4-d11ba668ae6f"
       src="/umami-analytics.js"
-      data-performance="true"></script>
+      data-performance="true"
+    ></script>
   </head>
   <body class="bg-base-100 text-base-content transition-bg transition-colors">
     <div class="drawer">
-      <input id="mobile-drawer" type="checkbox" class="drawer-toggle" hidden aria-hidden="true" tabindex="-1" />
+      <input id="mobile-drawer" type="checkbox" class="drawer-toggle" hidden aria-hidden="true" tabindex="-1">
       <div class="drawer-content flex min-h-screen flex-col">
         <Navbar />
         <main class="transition-bg grow pt-20 pb-2 transition-colors">
