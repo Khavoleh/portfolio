@@ -5,8 +5,9 @@ test.beforeEach(async ({ page }) => {
   await page.goto(`/${LANGUAGES_SHORT.EN}${PAGE_URLS.CONTACTS}`, { waitUntil: 'load' });
 });
 
-test('renders a valid current Kyiv timezone offset', async ({ page }) => {
-  await expect(page.locator('#ukraine-timezone')).toHaveText(/^UTC\+[23] \((EEST|EET)\)$/);
+test('shows the Edmonton location and its time zone', async ({ page }) => {
+  await expect(page.getByText('Edmonton, Canada')).toBeVisible();
+  await expect(page.getByText('Mountain Time')).toBeVisible();
 });
 
 test('email link opens a mailto to the configured address', async ({ page }) => {
