@@ -26,7 +26,7 @@ Two levels: fast **unit** tests for logic, and **end-to-end (e2e)** tests for re
 
 ## In this repo (portfolio)
 
-- **Unit (vitest, `*.unit.ts`):** `vitest.config.ts` — `globals: true` (existing files still import `describe/it/expect` from `vitest`; match the neighbor), `include: ['src/**/*.unit.ts']`; aliases work. Place beside source (e.g. `src/shared/helpers/get-language/get-language.unit.ts`). See `get-ukraine-timezone.unit.ts` for fake-timer/UTC patterns.
+- **Unit (vitest, `*.unit.ts`):** `vitest.config.ts` — `globals: true` (existing files still import `describe/it/expect` from `vitest`; match the neighbor), `include: ['src/**/*.unit.ts']`; aliases work. Place beside source (e.g. `src/shared/helpers/get-language/get-language.unit.ts`).
   - Run: `pnpm unit` · `pnpm vitest run src/path/file.unit.ts` · `pnpm vitest run -t "name"`.
 - **E2E (Playwright, `*.e2e.ts`):** `playwright.config.ts` — `testDir: ./src`, `testMatch: **/*.e2e.ts`, 5 projects (Desktop Chrome/Firefox/Safari, Mobile Chrome/Safari); auto-starts `pnpm preview` on `:4321` unless `PLAYWRIGHT_BASE_URL` is set.
   - A11y gate: `src/accessibility.e2e.ts` (`@axe-core/playwright`) — extend it; visit `/en/...` and `/uk/...`.
