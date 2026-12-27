@@ -52,13 +52,13 @@ Personal portfolio for Oleh Khavar: **Astro 6 + Tailwind CSS 4 + daisyUI 5**, de
 pnpm dev        # dev server via astro.config.local.ts (HTTPS, node adapter, localhost certs)
 pnpm build      # production build via astro.config.ts (Cloudflare adapter)
 pnpm preview    # build + preview with the local config
-pnpm lint       # biome check (lint only — formatting is disabled in biome)
-pnpm prettier   # prettier . --write (formatting is owned by prettier, not biome)
+pnpm lint       # biome check (lint + format check + import order)
+pnpm format     # biome format --write
 pnpm unit       # vitest run — matches src/**/*.unit.ts
 pnpm e2e        # playwright — matches src/**/*.e2e.ts (auto-starts `pnpm preview`)
 pnpm depcruise  # dependency-cruiser — enforces the layer import rules
 pnpm astro check  # type-check .astro/.ts
-pnpm validate   # full gate: build + unit + lint + prettier --check + astro-check + depcruise
+pnpm validate   # full gate: build + unit + lint + astro-check + depcruise
 ```
 
 Consult the most specific project skill under `.claude/skills/` for a task: `frontend-expert` (UI, design system, i18n, a11y), `architecture` (FSD layers, slice structure), `libraries` (which dep to use, when), `testing-strategy` (unit/e2e), `project-workflow` (branches, PRs, issues), `specification` (per-feature specs).
@@ -66,6 +66,7 @@ Consult the most specific project skill under `.claude/skills/` for a task: `fro
 - Single unit test: `pnpm vitest run src/path/file.unit.ts` (or `-t "name"`).
 - Single e2e: `pnpm e2e src/accessibility.e2e.ts --project=chromium`.
 - Two Astro configs share `SHARED_ASTRO_CONFIG` (`src/shared/constants/shared-astro-config.ts`): `astro.config.ts` = production/Cloudflare; `astro.config.local.ts` = local dev (node adapter + HTTPS). Changing shared config affects both.
+- Worker settings live in `cloudflare.config.ts` and deploys use the `cf` CLI, not Wrangler. `cf build` targets the `portfolio` Worker; `cf build --mode dev` targets `portfolio-dev`.
 
 ### Layers in `src/`
 
@@ -86,7 +87,7 @@ Boundaries enforced by `.dependency-cruiser.mjs` (`pnpm depcruise`, run on pre-p
 ### Theming & UI
 
 - daisyUI semantic tokens only (`bg-base-100`, `text-base-content`, `primary`, `accent`, …); themes `portfolio-light`/`portfolio-dark` (**dark default**) as OKLCH `@plugin 'daisyui/theme'` blocks in `src/features/layout/global.css`; wiring in `Layout.astro`.
-- Biome `useSortedClasses` is an **error** (incl. `.astro`); Prettier handles formatting (`prettier-plugin-tailwindcss`).
+- Biome handles linting and formatting; `useTailwindSortedClasses` is an **error** (incl. `.astro`), sorted by `pnpm exec biome check --write`. Its `.astro` support is experimental.
 - Reuse `src/shared/components/` (Button, Card, IconCard, Heading, SectionHeader, PageIntro, TextSection, Prose, EmailLink, Schema…).
 
 ### Testing
@@ -96,7 +97,7 @@ Boundaries enforced by `.dependency-cruiser.mjs` (`pnpm depcruise`, run on pre-p
 
 ### Tooling & process
 
-- **Git hooks** (lefthook, skipped on `main`): pre-commit `gitleaks`; pre-push runs lint, prettier --check, astro check, unit, depcruise, branch-name check.
+- **Git hooks** (lefthook, skipped on `main`): pre-commit `gitleaks`; pre-push runs lint (includes the format check), astro check, unit, depcruise, branch-name check.
 - **Branch naming enforced**: `[id]/[task-name]` (e.g. `284/redesign-theme-brand-colors`).
 - **Releases**: semantic-release on push to `main` — use Conventional Commits. PRs base on `develop`; CI runs build, unit, e2e, lint, type-check, CodeQL, DAST.
 - No Cursor/Copilot rule files in the repo.

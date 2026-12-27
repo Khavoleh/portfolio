@@ -14,6 +14,7 @@ const currentPath: string = Astro.url.pathname;
 
 <header class="navbar border-base-300 bg-base-200 fixed inset-s-0 top-0 z-100 border-b px-4">
   <div class="navbar-start">
+    {/* biome-ignore-start lint/a11y/noNoninteractiveTabindex: the label toggles the drawer and has a keydown handler */}
     <label
       id="mobile-drawer-burger"
       for="mobile-drawer"
@@ -23,6 +24,7 @@ const currentPath: string = Astro.url.pathname;
     >
       <BurgerIcon class="h-5 w-5" />
     </label>
+    {/* biome-ignore-end lint/a11y/noNoninteractiveTabindex: the label toggles the drawer and has a keydown handler */}
 
     <div class="hidden shrink-0 items-center gap-2 px-2 md:flex">
       <LogoIcon class="h-8" />
@@ -31,25 +33,23 @@ const currentPath: string = Astro.url.pathname;
 
     <nav class="hidden md:flex" aria-label={t('menu')}>
       <ul class="menu menu-horizontal flex-nowrap gap-1 px-1 text-base">
-        {
-          NAVIGATION_LINKS.map((link: NavLink) => {
-            const isActive: boolean = currentPath === getLanguageUrl(Astro.url, link.href);
+        {NAVIGATION_LINKS.map((link: NavLink) => {
+          const isActive: boolean = currentPath === getLanguageUrl(Astro.url, link.href);
 
-            return (
-              <li>
-                <a
-                  href={getLanguageUrl(Astro.url, link.href)}
-                  class:list={['nav-link focus-ring px-4 py-2 whitespace-nowrap shadow-none', isActive && 'active']}
-                  aria-label={`${t('navigate_to')} ${t(link.label)} ${t('page')}`}
-                  aria-current={isActive ? 'page' : undefined}
-                  tabindex="0"
-                >
-                  {t(link.label)}
-                </a>
-              </li>
-            );
-          })
-        }
+          return (
+            <li>
+              <a
+                href={getLanguageUrl(Astro.url, link.href)}
+                class:list={['nav-link focus-ring px-4 py-2 whitespace-nowrap shadow-none', isActive && 'active']}
+                aria-label={`${t('navigate_to')} ${t(link.label)} ${t('page')}`}
+                aria-current={isActive ? 'page' : undefined}
+                tabindex="0"
+              >
+                {t(link.label)}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   </div>
@@ -66,35 +66,35 @@ const currentPath: string = Astro.url.pathname;
 </header>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
-    const btn = document.getElementById('mobile-drawer-burger');
-    if (!btn) return;
+document.addEventListener('astro:page-load', () => {
+  const btn = document.getElementById('mobile-drawer-burger');
+  if (!btn) return;
 
-    btn.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        btn.click();
-        setTimeout(() => document.getElementById('drawer-close-btn')?.focus(), 100);
-      }
-    });
+  btn.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      btn.click();
+      setTimeout(() => document.getElementById('drawer-close-btn')?.focus(), 100);
+    }
   });
+});
 </script>
 
 <style>
-  .nav-link {
-    color: var(--color-base-content);
-    opacity: 0.6;
-    background: none !important;
-  }
+.nav-link {
+  color: var(--color-base-content);
+  opacity: 0.6;
+  background: none !important;
+}
 
-  .nav-link:hover {
-    opacity: 1;
-    background: none !important;
-  }
+.nav-link:hover {
+  opacity: 1;
+  background: none !important;
+}
 
-  .nav-link.active {
-    color: var(--color-primary-text);
-    opacity: 1;
-    background: none !important;
-  }
+.nav-link.active {
+  color: var(--color-primary-text);
+  opacity: 1;
+  background: none !important;
+}
 </style>
