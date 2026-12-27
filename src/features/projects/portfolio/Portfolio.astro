@@ -18,25 +18,21 @@ const t = useI18n(Astro.url, PORTFOLIO_PROJECT_I18N);
   <SectionHeader title={t(PORTFOLIO.title)} description={t(PORTFOLIO.description)} Icon={LogoIcon} />
 
   <div class="mb-8 grid gap-8 md:grid-cols-2">
-    {
-      PORTFOLIO.sections.map((section: ProjectSection) => (
-        <IconCard Icon={section.icon} title={t(section.title)} details={section.details.map((d) => t(d))} />
-      ))
-    }
+    {PORTFOLIO.sections.map((section: ProjectSection) => (
+      <IconCard Icon={section.icon} title={t(section.title)} details={section.details.map((d) => t(d))} />
+    ))}
   </div>
 
   <div class="mb-8">
     <Heading level={3} center class="mb-4">{t('portfolio_performance_title')}</Heading>
     <div class="p-6">
       <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
-        {
-          PERFORMANCE_METRICS.map((metric: string) => (
-            <div class="text-center">
-              <p class="text-success mb-2 font-mono text-4xl font-bold">100</p>
-              <p class="text-base-content/80 text-sm font-semibold">{t(metric)}</p>
-            </div>
-          ))
-        }
+        {PERFORMANCE_METRICS.map((metric: string) => (
+          <div class="text-center">
+            <p class="text-success mb-2 font-mono text-4xl font-bold">100</p>
+            <p class="text-base-content/80 text-sm font-semibold">{t(metric)}</p>
+          </div>
+        ))}
       </div>
       <Prose muted size="sm" center class="mt-4 italic">
         {t('portfolio_performance_note')}

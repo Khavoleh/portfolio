@@ -14,6 +14,7 @@ const currentPath: string = Astro.url.pathname;
   <div class="menu bg-base-200 min-h-full w-80 p-4">
     <div class="mb-4 flex items-center justify-between">
       <span class="text-lg font-semibold">{t('menu')}</span>
+      {/* biome-ignore-start lint/a11y/noNoninteractiveTabindex: the label toggles the drawer and has a keydown handler */}
       <label
         id="drawer-close-btn"
         for="mobile-drawer"
@@ -25,72 +26,71 @@ const currentPath: string = Astro.url.pathname;
           <CrossIcon />
         </div>
       </label>
+      {/* biome-ignore-end lint/a11y/noNoninteractiveTabindex: the label toggles the drawer and has a keydown handler */}
     </div>
     <ul id="drawer-nav-list" class="space-y-1 text-lg">
-      {
-        NAVIGATION_LINKS.map((link: NavLink) => {
-          const isActive: boolean = currentPath === getLanguageUrl(Astro.url, link.href);
+      {NAVIGATION_LINKS.map((link: NavLink) => {
+        const isActive: boolean = currentPath === getLanguageUrl(Astro.url, link.href);
 
-          return (
-            <li>
-              <a
-                href={getLanguageUrl(Astro.url, link.href)}
-                class:list={['focus-ring', isActive && 'active']}
-                aria-label={`${t('navigate_to')} ${t(link.label)} ${t('page')}`}
-                aria-current={isActive ? 'page' : undefined}
-              >
-                {t(link.label)}
-              </a>
-            </li>
-          );
-        })
-      }
+        return (
+          <li>
+            <a
+              href={getLanguageUrl(Astro.url, link.href)}
+              class:list={['focus-ring', isActive && 'active']}
+              aria-label={`${t('navigate_to')} ${t(link.label)} ${t('page')}`}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {t(link.label)}
+            </a>
+          </li>
+        );
+      })}
     </ul>
   </div>
 </div>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
-    const closeBtn = document.getElementById('drawer-close-btn') as HTMLElement | null;
-    const navLinks = Array.from(
-      document.querySelectorAll<HTMLAnchorElement>('#drawer-nav-list a')
-    ) as HTMLAnchorElement[];
+document.addEventListener('astro:page-load', () => {
+  const closeBtn = document.getElementById('drawer-close-btn') as HTMLElement | null;
+  const navLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('#drawer-nav-list a')
+  ) as HTMLAnchorElement[];
 
-    if (closeBtn) {
-      closeBtn.addEventListener('keydown', (event: KeyboardEvent) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          closeBtn.click();
-        } else if (event.key === 'Tab' && event.shiftKey) {
-          event.preventDefault();
-          navLinks[navLinks.length - 1]?.focus();
-        }
-      });
-    }
+  if (closeBtn) {
+    closeBtn.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        closeBtn.click();
+      } else if (event.key === 'Tab' && event.shiftKey) {
+        event.preventDefault();
+        navLinks[navLinks.length - 1]?.focus();
+      }
+    });
+  }
 
-    const lastLink = navLinks[navLinks.length - 1];
-    if (lastLink) {
-      lastLink.addEventListener('keydown', (event: KeyboardEvent) => {
-        if (event.key === 'Tab' && !event.shiftKey) {
-          event.preventDefault();
-          closeBtn?.focus();
-        }
-      });
-    }
-  });
+  const lastLink = navLinks[navLinks.length - 1];
+  if (lastLink) {
+    lastLink.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (event.key === 'Tab' && !event.shiftKey) {
+        event.preventDefault();
+        closeBtn?.focus();
+      }
+    });
+  }
+});
 </script>
 
 <style>
-  #drawer-nav-list a {
-    color: var(--color-primary-text);
-    opacity: 0.6;
-    background: none !important;
-    transition: opacity 0.2s ease;
-  }
+#drawer-nav-list a {
+  color: var(--color-primary-text);
+  opacity: 0.6;
+  background: none !important;
+  transition: opacity 0.2s ease;
+}
 
-  #drawer-nav-list a:hover,
-  #drawer-nav-list a.active {
-    opacity: 1;
-    background: none !important;
-  }
+#drawer-nav-list a:hover,
+#drawer-nav-list a.active {
+  opacity: 1;
+  background: none !important;
+}
 </style>

@@ -17,11 +17,9 @@ const t = useI18n(Astro.url, FORGE_MOCK_PROJECT_I18N);
   <SectionHeader title={t(FORGE_MOCK.title)} description={t(FORGE_MOCK.description)} Icon={ForgeMockIcon} />
 
   <div class="mb-8 grid gap-8 md:grid-cols-2">
-    {
-      FORGE_MOCK.sections.map((section: ProjectSection) => (
-        <IconCard Icon={section.icon} title={t(section.title)} details={section.details.map((d) => t(d))} />
-      ))
-    }
+    {FORGE_MOCK.sections.map((section: ProjectSection) => (
+      <IconCard Icon={section.icon} title={t(section.title)} details={section.details.map((d) => t(d))} />
+    ))}
   </div>
 
   <TechStack skills={FORGE_MOCK.skills} />

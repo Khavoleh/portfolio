@@ -29,38 +29,38 @@ const shuffledReviews: Review[] = shuffleArray(translatedReviews);
 
   <div class="mx-auto w-full max-w-4xl">
     <div class="carousel w-full" id="reviews-carousel">
-      {
-        shuffledReviews.map((review: Review, index: number) => {
-          const prevIndex = index === 0 ? shuffledReviews.length - 1 : index - 1;
-          const nextIndex = index === shuffledReviews.length - 1 ? 0 : index + 1;
+      {shuffledReviews.map((review: Review, index: number) => {
+        const prevIndex = index === 0 ? shuffledReviews.length - 1 : index - 1;
+        const nextIndex = index === shuffledReviews.length - 1 ? 0 : index + 1;
 
-          return (
-            <div id={`review-${index}`} class="carousel-item relative w-full scroll-mx-0">
-              <div class="w-full px-2 lg:px-14">
-                <ReviewCard review={review} />
-              </div>
-              <div class="absolute top-1/2 right-2 left-2 flex -translate-y-1/2 transform justify-between lg:right-1 lg:left-1">
-                <button
-                  data-target={`review-${prevIndex}`}
-                  class="btn btn-circle review-nav-btn focus-ring max-lg:bg-base-100/50 max-lg:hover:bg-base-100/80 lg:btn-secondary lg:btn-outline shadow"
-                  aria-label={t('reviews_button_previous')}
-                  tabindex="0"
-                >
-                  ❮
-                </button>
-                <button
-                  data-target={`review-${nextIndex}`}
-                  class="btn btn-circle review-nav-btn focus-ring max-lg:bg-base-100/50 max-lg:hover:bg-base-100/80 lg:btn-secondary lg:btn-outline shadow"
-                  aria-label={t('reviews_button_next')}
-                  tabindex="0"
-                >
-                  ❯
-                </button>
-              </div>
+        return (
+          <div id={`review-${index}`} class="carousel-item relative w-full scroll-mx-0">
+            <div class="w-full px-2 lg:px-14">
+              <ReviewCard review={review} />
             </div>
-          );
-        })
-      }
+            <div class="absolute top-1/2 right-2 left-2 flex -translate-y-1/2 transform justify-between lg:right-1 lg:left-1">
+              <button
+                type="button"
+                data-target={`review-${prevIndex}`}
+                class="btn btn-circle review-nav-btn focus-ring max-lg:bg-base-100/50 max-lg:hover:bg-base-100/80 lg:btn-secondary lg:btn-outline shadow"
+                aria-label={t('reviews_button_previous')}
+                tabindex="0"
+              >
+                ❮
+              </button>
+              <button
+                type="button"
+                data-target={`review-${nextIndex}`}
+                class="btn btn-circle review-nav-btn focus-ring max-lg:bg-base-100/50 max-lg:hover:bg-base-100/80 lg:btn-secondary lg:btn-outline shadow"
+                aria-label={t('reviews_button_next')}
+                tabindex="0"
+              >
+                ❯
+              </button>
+            </div>
+          </div>
+        );
+      })}
     </div>
   </div>
 
@@ -79,26 +79,26 @@ const shuffledReviews: Review[] = shuffleArray(translatedReviews);
 </section>
 
 <script>
-  function initReviewsCarousel() {
-    const navButtons = document.querySelectorAll('.review-nav-btn');
+function initReviewsCarousel() {
+  const navButtons = document.querySelectorAll('.review-nav-btn');
 
-    navButtons.forEach((button) => {
-      button.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = (e.currentTarget as HTMLElement).dataset.target;
+  navButtons.forEach((button) => {
+    button.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = (e.currentTarget as HTMLElement).dataset.target;
 
-        if (targetId) {
-          const targetElement = document.getElementById(targetId);
+      if (targetId) {
+        const targetElement = document.getElementById(targetId);
 
-          if (targetElement) {
-            targetElement.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
-          }
+        if (targetElement) {
+          targetElement.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
         }
-      });
+      }
     });
-  }
+  });
+}
 
-  initReviewsCarousel();
+initReviewsCarousel();
 
-  document.addEventListener('astro:page-load', initReviewsCarousel);
+document.addEventListener('astro:page-load', initReviewsCarousel);
 </script>

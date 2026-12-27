@@ -45,14 +45,12 @@ const classes = [
   .join(' ');
 ---
 
-{
-  href ? (
-    <a href={href} class={classes} tabindex="0" {...rest}>
-      <slot />
-    </a>
-  ) : (
-    <button type={type} class={classes} {...rest}>
-      <slot />
-    </button>
-  )
-}
+{href ? (
+  <a href={href} class={classes} tabindex="0" {...rest}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes} {...rest}>
+    <slot />
+  </button>
+)}

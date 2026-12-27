@@ -32,7 +32,7 @@ Runtime deps are deliberately minimal — **only `astro` + `@astrojs/cloudflare`
 - **Styling:** `tailwindcss` v4 + `@tailwindcss/vite` + `daisyui` v5 (themes/components). Use daisyUI semantic tokens (see `frontend-expert`).
 - **SEO:** `@astrojs/sitemap` (sitemap), `schema-dts` (typed JSON-LD via `Schema.astro`).
 - **Images:** `sharp` (Astro image optimization).
-- **Lint/format:** `@biomejs/biome` (lint + class sorting) and `prettier` (+ `prettier-plugin-astro`, `prettier-plugin-tailwindcss`) for formatting. Don't duplicate roles.
+- **Lint/format:** `@biomejs/biome` for linting, formatting and class sorting. Don't add a second formatter.
 - **Types:** `@astrojs/check` (`astro check`).
 - **Tests:** `vitest` (unit), `@playwright/test` + `@axe-core/playwright` (e2e + a11y). See `testing-strategy`.
 - **Architecture:** `dependency-cruiser` (layer rules). **Hooks:** `lefthook`. **Releases:** `semantic-release` (+ `@semantic-release/git`, `@semantic-release/github`).
