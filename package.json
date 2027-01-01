@@ -20,12 +20,12 @@
     "validate": "astro build && pnpm unit && pnpm lint && pnpm astro-check && pnpm depcruise"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "15.0.0",
-    "astro": "7.5.3"
+    "@astrojs/cloudflare": "15.0.1",
+    "astro": "7.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@astrojs/node": "11.2.2",
+    "@astrojs/node": "11.2.3",
     "@astrojs/sitemap": "3.7.8",
     "@axe-core/playwright": "4.14.1",
     "@biomejs/biome": "2.6.12",
